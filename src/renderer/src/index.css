@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Two-color system: paper #E7E1D5 + ink #212531.
+   Muted / border tones are blends of the two so no third hue is introduced. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --c-bg: 231 225 213; /* #E7E1D5 paper */
+  --c-panel: 227 221 209;
+  --c-panel2: 217 212 201;
+  --c-line: 199 195 187;
+  --c-txt: 33 37 49; /* #212531 ink */
+  --c-mut: 108 108 111;
+  --c-faint: 148 146 144;
+  --c-accent: 33 37 49; /* ink */
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --c-bg: 33 37 49; /* #212531 ink */
+  --c-panel: 41 44 55;
+  --c-panel2: 47 50 61;
+  --c-line: 65 67 75;
+  --c-txt: 231 225 213; /* #E7E1D5 paper */
+  --c-mut: 156 154 151;
+  --c-faint: 116 116 118;
+  --c-accent: 231 225 213; /* paper */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: rgb(var(--c-bg));
+  color: rgb(var(--c-txt));
+  overflow: hidden;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'GC Georgia Demo', Georgia, 'Times New Roman', serif;
+}
+
+::selection {
+  background: rgb(var(--c-accent) / 0.18);
+}
+
+/* ---- Highlight categories (color = category). The one place color is used. ---- */
+.hl-key {
+  background: rgba(214, 158, 46, 0.4);
+  border-radius: 2px;
+}
+.hl-evidence {
+  background: rgba(56, 161, 105, 0.38);
+  border-radius: 2px;
+}
+.hl-definition {
+  background: rgba(49, 130, 206, 0.38);
+  border-radius: 2px;
+}
+.hl-critique {
+  background: rgba(229, 62, 62, 0.36);
+  border-radius: 2px;
+}
+.hl-method {
+  background: rgba(128, 90, 213, 0.4);
+  border-radius: 2px;
+}
+
+/* ---- TipTap editor surface ---- */
+.ProseMirror {
+  outline: none;
+  min-height: 100%;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: rgb(var(--c-faint));
+  pointer-events: none;
+  height: 0;
+}
+
+/* ---- Reading / article prose ---- */
+.paper-prose {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.92;
+  color: rgb(var(--c-txt));
+  letter-spacing: 0.012em;
+}
+.paper-prose h1,
+.paper-prose h2,
+.paper-prose h3 {
+  font-family: 'GC Georgia Demo', Georgia, 'Times New Roman', serif;
+  color: rgb(var(--c-txt));
+  letter-spacing: 0;
+}
+.paper-prose h1 {
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0.7em 0 0.35em;
+}
+.paper-prose h2 {
+  font-size: 1.5em;
+  font-weight: 700;
+  margin: 1.3em 0 0.4em;
+}
+.paper-prose h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin: 1.1em 0 0.35em;
+}
+.paper-prose p {
+  margin: 0.9em 0;
+}
+.paper-prose strong {
+  color: rgb(var(--c-txt));
+  font-weight: 700;
+}
+.paper-prose ul {
+  list-style: disc;
+  padding-left: 1.5em;
+  margin: 0.7em 0;
+}
+.paper-prose ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+  margin: 0.7em 0;
+}
+.paper-prose li {
+  margin: 0.35em 0;
+}
+.paper-prose blockquote {
+  border-left: 2px solid rgb(var(--c-txt) / 0.5);
+  padding-left: 1em;
+  color: rgb(var(--c-mut));
+  margin: 1em 0;
+  font-style: italic;
+}
+.paper-prose code {
+  background: rgb(var(--c-panel2));
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 5px;
+  padding: 0.1em 0.4em;
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 0.85em;
+}
+.paper-prose pre {
+  background: rgb(var(--c-panel2));
+  border: 1px solid rgb(var(--c-line));
+  color: rgb(var(--c-txt));
+  border-radius: 10px;
+  padding: 1em 1.15em;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.paper-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.paper-prose a {
+  color: rgb(var(--c-txt));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+.paper-prose table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  width: 100%;
+  font-size: 0.95em;
+}
+.paper-prose th,
+.paper-prose td {
+  border: 1px solid rgb(var(--c-line));
+  padding: 7px 11px;
+  text-align: left;
+}
+.paper-prose th {
+  background: rgb(var(--c-panel2));
+  font-weight: 600;
+}
+.paper-prose img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgb(var(--c-line));
+  margin: 0.6em 0;
+}
+
+/* scrollbars */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-line));
+  border-radius: 6px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-faint) / 0.7);
+}
+
+.card-hover {
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.card-hover:hover {
+  transform: translateY(-1px);
+}
